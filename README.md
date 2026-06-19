@@ -1,36 +1,98 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# UrbonRoofing 🏠💧
+> **UrbonRoofing** is a premium, editorial-grade digital experience for modern, weather-resilient roofing engineering and restoration. Designed with fluid animations, custom interactive UI elements, and a high-end editorial layout.
 
-## Getting Started
+---
 
-First, run the development server:
+## ✨ Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- 🌀 **Custom Fluid Cursor & Lenis Smooth Scroll**: Immersive desktop navigation utilizing scroll-damping and custom interactive target cues.
+- 📐 **Interactive Before/After Slider**: Interactive visual comparator showing roofing damage before restoration and the completed engineered results.
+- 📼 **Measuring Tape Counter**: Custom-built UI counter component animating numeric milestones styled as a rolling physical tape measure.
+- 🧲 **Magnetic Button Micro-interactions**: Smooth, spring-physics magnet effect on main Call-to-Action buttons using GSAP.
+- 📍 **Scroll-Pinned restoration Timeline**: Seamlessly animated 3-step restoration and inspection timeline.
+- 📬 **Interactive Lead Booking Modal**: Premium scheduling modal with elegant mount/unmount animations powered by Framer Motion.
+- 🎨 **Editorial Design Grid**: Modern asymmetric grid layouts, fine hairline border separations, and weather-inspired editorial themes.
+
+---
+
+## 🛠️ Technology Stack
+
+- **Framework**: [Next.js 16](https://nextjs.org/) (App Router architecture)
+- **Runtime & View Library**: [React 19](https://react.dev/)
+- **Styling**: [Tailwind CSS v4](https://tailwindcss.com/)
+- **Animations**: 
+  - [GSAP](https://gsap.com/) (GreenSock Animation Platform for pinned timelines & magnetic effects)
+  - [Framer Motion](https://www.framer.com/motion/) (For layout transitions and modal states)
+- **Smooth Scrolling**: [Lenis](https://lenis.darkroom.engineering/)
+- **Icons**: [Lucide React](https://lucide.dev/)
+
+---
+
+## 📂 Project Architecture
+
+```filepath
+d:/Projects/UrbonRoofing
+├── src/
+│   ├── app/
+│   │   ├── globals.css      # Core styles & Tailwind directives
+│   │   ├── layout.tsx       # Root layout & page metadata
+│   │   └── page.tsx         # Component assembly & booking states
+│   └── components/
+│       ├── ui/
+│       │   ├── MagneticButton.tsx        # Spring physics hover buttons
+│       │   └── MeasuringTapeCounter.tsx  # Scroll-based tape measure numbers
+│       ├── BeforeAfterSlider.tsx         # Slider comparing repair states
+│       ├── Blog.tsx                      # Structural engineering articles
+│       ├── BookingForm.tsx               # Lead acquisition modal
+│       ├── CtaBand.tsx                   # Conversion banner
+│       ├── CustomCursor.tsx              # Dynamic cursor feedback
+│       ├── Faq.tsx                       # Structural FAQ accordion
+│       ├── Footer.tsx                    # Detailed sitemap & contacts
+│       ├── Header.tsx                    # Navigation & primary action trigger
+│       ├── Hero.tsx                      # Main editorial cover page
+│       ├── Process.tsx                   # GSAP scroll-pinned timeline
+│       ├── Services.tsx                  # Services list with comparative visor
+│       ├── SmoothScroll.tsx              # Lenis smooth-scroll provider
+│       ├── Stats.tsx                     # Statistics with tape measures
+│       └── WhyChooseUs.tsx               # Capabilities & engineering standards
+└── package.json
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🚀 Getting Started
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Prerequisites
 
-## Learn More
+Ensure you have [Node.js](https://nodejs.org/) (v18.x or newer) installed.
 
-To learn more about Next.js, take a look at the following resources:
+### Installation
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/Kartikesh07/urbonroofing.git
+   cd urbonroofing
+   ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+2. **Install dependencies:**
+   ```bash
+   npm install
+   ```
 
-## Deploy on Vercel
+3. **Start the development server:**
+   ```bash
+   npm run dev
+   ```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+4. **Build for production:**
+   ```bash
+   npm run build
+   npm run start
+   ```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+## 🎨 Design Systems & Conventions
+
+- **Harmonious Palette**: Features high-contrast weather-resistant tones, deep architectural charcoal (#0d0d0d) background layouts, crisp fine-line separators, and subtle monsoon slate tones.
+- **Micro-Animations**: Uses Framer Motion's `<AnimatePresence>` for smooth layout shifting, overlay fades, and modal entries, combined with GSAP's scroll triggers for responsive timeline animations.

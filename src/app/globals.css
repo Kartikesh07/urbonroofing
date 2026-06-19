@@ -1,0 +1,183 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: var(--font-playfair), serif;
+  --font-sans: var(--font-outfit), sans-serif;
+
+  --color-brand-terracotta: var(--accent-terracotta);
+  --color-brand-spruce: var(--accent-spruce);
+  /* Aliases to prevent class breaks */
+  --color-brand-cyan: var(--accent-terracotta);
+  --color-brand-amber: var(--accent-spruce);
+  
+  --color-brand-bg: var(--background);
+  --color-brand-fg: var(--foreground);
+  --color-brand-card: var(--card-bg);
+  --color-brand-border: var(--border-color);
+  --color-grid: var(--grid-color);
+
+  /* Scaled-up Font Sizes for better readability */
+  --text-xs: 0.875rem;
+  --text-xs--line-height: 1.25rem;
+  --text-sm: 1rem;
+  --text-sm--line-height: 1.5rem;
+  --text-base: 1.125rem;
+  --text-base--line-height: 1.75rem;
+  --text-lg: 1.25rem;
+  --text-lg--line-height: 1.75rem;
+  --text-xl: 1.45rem;
+  --text-xl--line-height: 2rem;
+  --text-2xl: 1.75rem;
+  --text-2xl--line-height: 2.25rem;
+  --text-3xl: 2.125rem;
+  --text-3xl--line-height: 2.5rem;
+  --text-4xl: 2.5rem;
+  --text-4xl--line-height: 2.75rem;
+  --text-5xl: 3.5rem;
+  --text-5xl--line-height: 1;
+  --text-6xl: 4.25rem;
+  --text-6xl--line-height: 1;
+}
+
+:root {
+  /* Organic Sandstone Plaster Base */
+  --background: #F9F6F0;
+  --foreground: #1C1E21;
+  --card-bg: #FCFAF7;
+  --border-color: rgba(28, 30, 33, 0.08);
+  --accent-terracotta: #B34729; /* Terracotta Clay */
+  --accent-spruce: #2C473E;      /* Spruce Green Insulation */
+  --grid-color: rgba(28, 30, 33, 0.02);
+  
+  --font-playfair: 'Playfair Display';
+  --font-outfit: 'Outfit';
+}
+
+.dark {
+  /* High-Contrast Structural Slate Base */
+  --background: #1C1E21;
+  --foreground: #F9F6F0;
+  --card-bg: #25282C;
+  --border-color: rgba(249, 246, 240, 0.08);
+  --accent-terracotta: #D35C3D; /* Terracotta highlight */
+  --accent-spruce: #426357;      /* Spruce highlight */
+  --grid-color: rgba(249, 246, 240, 0.025);
+}
+
+html, body {
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent-terracotta) var(--background);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-outfit), sans-serif;
+  transition: background-color 0.5s ease, color 0.3s ease, border-color 0.5s ease;
+}
+
+/* Theme transition utility */
+.transition-theme {
+  transition: background-color 0.5s cubic-bezier(0.4, 0, 0.2, 1), 
+              border-color 0.5s cubic-bezier(0.4, 0, 0.2, 1), 
+              color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Lenis smooth scroll settings */
+html.lenis, html.lenis body {
+  height: auto;
+}
+.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis-stopped {
+  overflow: hidden;
+}
+.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* Custom Cursor styles */
+.custom-cursor {
+  width: 6px;
+  height: 6px;
+  background: var(--accent-terracotta);
+  border-radius: 50%;
+  position: fixed;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 9999;
+  mix-blend-mode: normal;
+  transition: width 0.2s, height 0.2s, background-color 0.2s;
+}
+
+.custom-cursor-ring {
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--accent-terracotta);
+  border-radius: 50%;
+  position: fixed;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 9998;
+  transition: width 0.2s, height 0.2s, border-color 0.2s, background-color 0.2s;
+}
+
+/* Plaster plaster grain overlay */
+.plaster-grain {
+  position: relative;
+}
+.plaster-grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.015;
+  pointer-events: none;
+  background-image: radial-gradient(circle, #000 10%, transparent 11%);
+  background-size: 3px 3px;
+}
+
+/* Hide scrollbars but keep scrolling functionality */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Magnetic effect transition standard */
+.magnetic-target {
+  transition: transform 0.2s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Glow effects */
+.glow-terracotta {
+  box-shadow: 0 0 20px rgba(179, 71, 41, 0.08);
+}
+.glow-spruce {
+  box-shadow: 0 0 20px rgba(44, 71, 62, 0.08);
+}
+
+/* Reduced Motion overrides */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-delay: 0s !important;
+    animation-duration: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0s !important;
+    scroll-behavior: auto !important;
+    transform: none !important;
+  }
+  .custom-cursor, .custom-cursor-ring {
+    display: none !important;
+  }
+}
+
+
